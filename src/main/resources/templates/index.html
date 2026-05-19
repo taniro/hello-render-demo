@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Pessoas</title>
+</head>
+<body>
+    <h1>Lista de Pessoas</h1>
+    <h2> <a href="/create">Criar pessoas</a></h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Sexo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="pessoa : ${pessoas}">
+                <td th:text="${pessoa.id}">1</td>
+                <td th:text="${pessoa.nome}">Nome</td>
+                <td th:text="${pessoa.idade}">0</td>
+                <td th:text="${pessoa.sexo}">Sexo</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
