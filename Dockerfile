@@ -1,5 +1,5 @@
 # Etapa de build: usa o OpenJDK 24 para compilar o projeto com Maven Wrapper
-FROM openjdk:24-jdk AS build
+FROM eclipse-temurin:21-jdk AS build
 # Define o diretório de trabalho dentro do contêiner
 WORKDIR /app
 # Copia o arquivo de configuração do Maven (pom.xml) para o diretório de trabalho
@@ -14,7 +14,7 @@ RUN chmod +x ./mvnw
 # Executa o build da aplicação, pulando os testes
 RUN ./mvnw clean package -DskipTests
 # Etapa final: cria a imagem definitiva com a aplicação empacotada com OpenJDK 24 Slim
-FROM openjdk:24-jdk-slim
+FROM eclipse-temurin:21-jdk
 # Cria um volume temporário para arquivos que possam ser escritos pela aplicação
 VOLUME /tmp
 # Copia o arquivo .jar gerado na etapa de build para o contêiner final
